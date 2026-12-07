@@ -132,7 +132,7 @@ inline const byte* const dino_masks[] = {
 		dinosaur_running_2_mask, 
 		dinosaur_ducking_1_mask, 
 		dinosaur_ducking_2_mask, 
-		dinosaur_dead_2_mask, 
+		dinosaur_still_mask, //dead_1 has the same outline as standing still
 		dinosaur_dead_2_mask
 };
 inline const byte* const obstacle_images[] = {
