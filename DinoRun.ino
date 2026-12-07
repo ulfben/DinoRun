@@ -13,7 +13,6 @@
 
 * Known bugs:
 *	can walk under low-flying Ptereodactyls
-*	doesn't respect spawn delays
 * TODO: 	
 *	persistent storage of highscore
 */

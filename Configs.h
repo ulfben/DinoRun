@@ -15,9 +15,9 @@ static const uint8_t CACTUS_GROUND_LEVEL = GROUND_LEVEL + 4;
 static const uint8_t NUMBER_OF_OBSTACLES = 3; //max number of simultaneous obstacles
 static const uint8_t OBSTACLE_SPAWN_DELAY_MIN = FPS * 1.2f; //the jump is ~60 frames long, let's avoid spawning faster than that
 static const uint8_t OBSTACLE_SPAWN_DELAY_MAX = FPS * 3;	//3 seconds maximum wait
-static const uint8_t FRAME_START_DOUBLE_CACTUS = FPS * 5;	//start spawning double cactus after 5 seconds
-static const uint8_t FRAME_START_TRIPPLE_CACTUS = FPS * 10; //start spawning tripple cactus after 10 seconds
-static const uint8_t FRAME_START_PTERODACTYL = FPS * 15;	//start spawning ptereodactyls after 15 seconds
+static const uint16_t FRAME_START_DOUBLE_CACTUS = FPS * 5;	//start spawning double cactus after 5 seconds
+static const uint16_t FRAME_START_TRIPPLE_CACTUS = FPS * 10; //start spawning tripple cactus after 10 seconds
+static const uint16_t FRAME_START_PTERODACTYL = FPS * 15;	//start spawning ptereodactyls after 15 seconds
 
 static const uint8_t PTERODACTYL_UPPER_LIMIT = 27; //how high can the pterodactyl fly?
 static const uint8_t PTERODACTYL_LOWER_LIMIT = DINO_GROUND_LEVEL-getImageHeight(dinosaur_ducking_1); //48; //how low can the pterodactyl fly?

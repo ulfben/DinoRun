@@ -5,7 +5,6 @@
 #include "CollisionManager.h"
 /*
  * This file contains two classes: both the Obstacle-entity, and the Obstacles "container".
- * I am currently debugging Obstacles::spawnObstacle(); as it ignores spawn order
  */
 enum ObstacleType : uint8_t{
 	SingleCactus,
@@ -98,6 +97,7 @@ public:
 	};
 	void reset() {	
 		_frameCount = 0;
+		_nextSpawn = OBSTACLE_SPAWN_DELAY_MIN;
 		for(uint8_t i = 0; i < NUMBER_OF_OBSTACLES; ++i){
 			_obstacles[i].reset(0, 0, ObstacleType::SingleCactus);
 			_obstacles[i]._enabled = false;
