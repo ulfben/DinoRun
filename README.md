@@ -22,7 +22,6 @@ arduino-cli compile --build-property compiler.cpp.extra_flags=-std=gnu++17 .
 
 Known bugs:
 -  Can walk through low-flying Ptereodactyls
--  Obstacles::spawnObstacle doesn't respect spawn delays
 
 TODO: 	
 - 	persistent storage of highscore
