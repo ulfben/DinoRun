@@ -1,5 +1,7 @@
 # DinoRun
 
+<img width="1920" height="1081" alt="2026-12-07 19 42 25" src="https://github.com/user-attachments/assets/f5ccc437-8975-4588-9824-4ba93f1853d8" />
+
 This is an implementation of Chrome's "dino runner"
 		https://chromedino.com/
 and my first attempt at programming for the Arduboy.
