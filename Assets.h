@@ -3,10 +3,10 @@
 #define  ASSETS_H
 //Sprite data courtesy of Filmote; 
 	// https://issuu.com/arduboymag/docs/arduboy_20magazine_20volume_2010
-inline static uint8_t getImageWidth(const byte* image){
+inline uint8_t getImageWidth(const byte* image){
 	return pgm_read_byte(image);
 };
-inline static uint8_t getImageHeight(const byte* image){
+inline uint8_t getImageHeight(const byte* image){
 	return pgm_read_byte(image + 1);
 };
 const byte PROGMEM dinosaur_still[] = {
@@ -117,7 +117,7 @@ const byte PROGMEM ground_hole[] = {
 	0x84, 0x84, 0x04, 0x04, 0x04, 0x14, 0x04, 0x14, 0x04, 0x44, 0x04, 0x04, 0x08, 0x08, 0x90, 0x90, 0x10, 0x10, 0x10, 0x08, 0x08, 0x04, 0x44, 0x44, 0x04, 0x04, 0x04, 0x14, 0x04, 0x24, 0x04, 0x04,
 };
 
-static const byte* dino_images[] = {
+inline const byte* const dino_images[] = {
 		dinosaur_still, 
 		dinosaur_running_1, 
 		dinosaur_running_2, 
@@ -126,7 +126,7 @@ static const byte* dino_images[] = {
 		dinosaur_dead_1, 
 		dinosaur_dead_2
 };
-static const byte* dino_masks[] = {
+inline const byte* const dino_masks[] = {
 		dinosaur_still_mask, 
 		dinosaur_running_1_mask, 
 		dinosaur_running_2_mask, 
@@ -135,14 +135,14 @@ static const byte* dino_masks[] = {
 		dinosaur_dead_2_mask, 
 		dinosaur_dead_2_mask
 };
-static const byte* obstacle_images[] = {
+inline const byte* const obstacle_images[] = {
 		cactus_1, 
 		cactus_2, 
 		cactus_3, 
 		pterodactyl_1, 
 		pterodactyl_2
 };
-static const byte* ground_images[] = {
+inline const byte* const ground_images[] = {
 		ground_flat, 
 		ground_bump, 
 		ground_hole

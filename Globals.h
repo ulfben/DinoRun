@@ -5,7 +5,7 @@
 #include <Arduboy2.h>
 #include "Assets.h"
 #include "Configs.h"
-static Arduboy2 arduboy;
+inline Arduboy2 arduboy;
 
 //#define DEBUG //serial tracing. setup() then waits for a serial connection, so leave it off on a real device
 #ifdef DEBUG	

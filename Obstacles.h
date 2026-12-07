@@ -94,7 +94,7 @@ class Obstacles {
 	}
 public:	
 	Obstacles(){		
-		reset(); //I am paranoid over the _obstacles array not initializiing
+		reset();
 	};
 	void reset() {	
 		_frameCount = 0;

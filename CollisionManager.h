@@ -4,11 +4,11 @@
 //pixel-perfect collision test courtesy of Simon Holmes
 	//https://issuu.com/arduboymag/docs/arduboy_20magazine_20volume_2010
 //any bugs were likely introduced by me.
-static const uint8_t PROGMEM LUT[]{
+inline const uint8_t PROGMEM LUT[]{
 	0xFF >> 8, 0xFF >> 7, 0xFF >> 6, 0xFF >> 5, 0xFF >> 4, 0xFF >> 3, 0xFF >> 2, 0xFF >> 1
 };
 //pixel perfect collision test
-static bool collide(const int16_t x1, const int16_t y1, const uint8_t* img1, 
+inline bool collide(const int16_t x1, const int16_t y1, const uint8_t* img1, 
 					const int16_t x2, const int16_t y2, const uint8_t* img2){
 	static const uint8_t IMG_DATA_OFFSET = 2;
 	const uint8_t w1 = pgm_read_byte(&img1[0]);
