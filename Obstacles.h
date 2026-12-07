@@ -1,10 +1,11 @@
 #pragma once
 #ifndef OBSTACLES_H
 #define OBSTACLES_H
-#include "Entity.h"
+#include "Globals.h"
+#include "Player.h"
 #include "CollisionManager.h"
 /*
- * This file contains two classes: both the Obstacle-entity, and the Obstacles "container".
+ * This file contains two classes: the Obstacle, and the Obstacles "container".
  */
 enum ObstacleType : uint8_t{
 	SingleCactus,
@@ -14,47 +15,51 @@ enum ObstacleType : uint8_t{
 	Pterodactyl2,
 	count = 4, //Pterodactyl1 and Pterodactyl2 refer to the same obstacle, so -1
 };
-class Obstacle : public Entity {	
-protected:
-	ObstacleType _type = ObstacleType::SingleCactus;	
-public:	
-	bool _enabled = false;	
-	explicit Obstacle(const ObstacleType type = ObstacleType::SingleCactus)
-		: Entity{0, 0, obstacle_images[type], nullptr}, _type{type}, _enabled{false}{					
-		trace("Obstacle ctor");
-	}	
-	void reset(const int nx, const int ny, const ObstacleType type){
-		_x = nx; 
-		_y = ny; 
-		_type = type; 
-		_bitmap = obstacle_images[type];
-		_enabled = true;		
-		adjustSpawnHeight();
+class Obstacle{
+	int16_t _x = 0;
+	int16_t _y = 0; //the bottom of the sprite
+	ObstacleType _type = ObstacleType::SingleCactus;
+	bool _enabled = false;
+	const byte* image() const{
+		return obstacle_images[_type];
+	}
+	int16_t top() const{
+		return _y - getImageHeight(image());
+	}
+public:
+	bool enabled() const{
+		return _enabled;
+	}
+	void spawn(const int16_t x, const int16_t y, const ObstacleType type){
+		_x = x;
+		_y = y;
+		_type = type;
+		_enabled = true;
+		if(_type == ObstacleType::Pterodactyl1 || _type == ObstacleType::Pterodactyl2){
+			_y = random(PTERODACTYL_UPPER_LIMIT, PTERODACTYL_LOWER_LIMIT);
+		}
+	}
+	void disable(){
+		_enabled = false;
 	}
 	void update(){
+		if(_x-- < -getImageWidth(image())){
+			_enabled = false; //out of view
+			return;
+		}
 		if(arduboy.everyXFrames(3)){
 			if(_type == ObstacleType::Pterodactyl1){
 				_type = ObstacleType::Pterodactyl2;
 			} else if(_type == ObstacleType::Pterodactyl2){
 				_type = ObstacleType::Pterodactyl1;
 			}
-			_bitmap = obstacle_images[_type];
-		}				
+		}
 	}
 	void render() const{
-		Sprites::drawOverwrite(_x, yMinusHeight(), _bitmap, FRAME);
+		Sprites::drawOverwrite(_x, top(), image(), 0);
 	}
-	inline bool isColliding(const int16_t x, const int16_t y, const uint8_t* img) const{
-		return collide(x, y, img, this->_x, yMinusHeight(), _bitmap);
-	}
-	inline bool isColliding(const Entity& that) const{
-		return isColliding(that._x, that._y, that.getImage());
-	}
-private:
-	inline void adjustSpawnHeight() {
-		if(_type == ObstacleType::Pterodactyl1 || _type == ObstacleType::Pterodactyl2){
-			_y = random(PTERODACTYL_UPPER_LIMIT, PTERODACTYL_LOWER_LIMIT);
-		}
+	bool collidesWith(const Player& dino) const{
+		return collide(dino.x(), dino.top(), dino.image(), _x, top(), image());
 	}
 };
 class Obstacles {	
@@ -85,9 +90,8 @@ class Obstacles {
 		trace(F("spawn obstacle"));
 		_nextSpawn = random(OBSTACLE_SPAWN_DELAY_MIN, OBSTACLE_SPAWN_DELAY_MAX);		
 		for(uint8_t i = 0; i < NUMBER_OF_OBSTACLES; ++i){
-			if(_obstacles[i]._enabled){ continue; } //look for unused entity
-			const ObstacleType next = getNextType();
-			_obstacles[i].reset(WIDTH - 1, CACTUS_GROUND_LEVEL, next);
+			if(_obstacles[i].enabled()){ continue; } //look for an unused obstacle
+			_obstacles[i].spawn(WIDTH - 1, CACTUS_GROUND_LEVEL, getNextType());
 			return;			
 		}
 	}
@@ -99,8 +103,7 @@ public:
 		_frameCount = 0;
 		_nextSpawn = OBSTACLE_SPAWN_DELAY_MIN;
 		for(uint8_t i = 0; i < NUMBER_OF_OBSTACLES; ++i){
-			_obstacles[i].reset(0, 0, ObstacleType::SingleCactus);
-			_obstacles[i]._enabled = false;
+			_obstacles[i].disable();
 		}
 	}
 	void update(){
@@ -109,25 +112,21 @@ public:
 			spawnObstacle();
 		}		
 		for(uint8_t i = 0; i < NUMBER_OF_OBSTACLES; ++i){
-			if(!_obstacles[i]._enabled){ continue; }
-			if(_obstacles[i]._x-- < -_obstacles[i].width()){
-				_obstacles[i]._enabled = false; //out of view				
+			if(_obstacles[i].enabled()){
+				_obstacles[i].update();
 			}
-			_obstacles[i].update();				
 		}
 	};
 	void render() const{
 		for(uint8_t i = 0; i < NUMBER_OF_OBSTACLES; ++i){
-			if(!_obstacles[i]._enabled){continue;}	
-			_obstacles[i].render();
+			if(_obstacles[i].enabled()){
+				_obstacles[i].render();
+			}
 		}
 	};
-	bool collidesWith(Entity& that) const{
-		const auto xpos = that._x;
-		const auto ypos = that.yMinusHeight(); 
-		const auto image = that.getImage();
+	bool collidesWith(const Player& dino) const{
 		for(uint8_t i = 0; i < NUMBER_OF_OBSTACLES; i++){
-			if(_obstacles[i]._enabled && _obstacles[i].isColliding(xpos, ypos, image)){				
+			if(_obstacles[i].enabled() && _obstacles[i].collidesWith(dino)){
 				return true;
 			}
 		}

@@ -83,7 +83,6 @@
     <ClInclude Include="Assets.h" />
     <ClInclude Include="CollisionManager.h" />
     <ClInclude Include="Configs.h" />
-    <ClInclude Include="Entity.h" />
     <ClInclude Include="GameEngine.h" />
     <ClInclude Include="Globals.h" />
     <ClInclude Include="Ground.h" />

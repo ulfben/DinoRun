@@ -1,7 +1,7 @@
 #pragma once
 #ifndef PLAYER_H
 #define PLAYER_H
-#include "Entity.h"
+#include "Globals.h"
 enum Frames{
 	Standing,
 	Running1,
@@ -11,7 +11,9 @@ enum Frames{
 	Dead1,
 	Dead2
 };
-class Player : public Entity{	
+class Player{
+	int16_t _x = 2;
+	int16_t _y = DINO_GROUND_LEVEL; //the bottom of the sprite
 	bool _isJumping = false;
 	byte _jumpIndex = 0;
 	Frames _frame = Frames::Standing;
@@ -56,9 +58,6 @@ class Player : public Entity{
 		}
 	};
 public:			
-	Player() : Entity(2, DINO_GROUND_LEVEL, dinosaur_still, dinosaur_still_mask){
-		reset();
-	};
 	void reset(){
 		_x = 2;
 		_y = DINO_GROUND_LEVEL;
@@ -90,13 +89,20 @@ public:
 		} else if(arduboy.everyXFrames(3)){
 			animate();			
 		}
-		_bitmap = dino_images[_frame];
-		_mask = dino_masks[_frame];
 	};
 	void render() const {
 		//the "registration point" is at the bottom of the sprite, so calculate where the top is
-		Sprites::drawExternalMask(_x, yMinusHeight(), _bitmap, _mask, FRAME, FRAME);
+		Sprites::drawExternalMask(_x, top(), image(), dino_masks[_frame], 0, 0);
 	};
+	int16_t x() const{
+		return _x;
+	}
+	int16_t top() const{
+		return _y - getImageHeight(image());
+	}
+	const byte* image() const{
+		return dino_images[_frame];
+	}
 	void onCollision(){		
 		if(_frame <= Frames::Running2){ //standing up
 			_frame = Frames::Dead1;
