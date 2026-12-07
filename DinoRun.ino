@@ -11,8 +11,6 @@
 * Most notably the bitmaps and the pixel-based collision test.
 * 
 
-* Known bugs:
-*	can walk under low-flying Ptereodactyls
 * TODO: 	
 *	persistent storage of highscore
 */
