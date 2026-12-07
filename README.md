@@ -19,9 +19,5 @@ arduino-cli compile --build-property compiler.cpp.extra_flags=-std=gnu++17 .
 
 `sketch.yaml` picks the Arduboy board, so no `--fqbn` needed. In the Arduino IDE, add `compiler.cpp.extra_flags=-std=gnu++17` to `platform.local.txt` next to the AVR core's `platform.txt`.
 
-
-Known bugs:
--  Can walk through low-flying Ptereodactyls
-
-TODO: 	
-- 	persistent storage of highscore
+TODO:
+- persistent storage of highscore

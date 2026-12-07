@@ -60,7 +60,7 @@ private:
 class Obstacles {	
 	unsigned int _nextSpawn = OBSTACLE_SPAWN_DELAY_MIN;
 	uint16_t _frameCount = 0;
-	Obstacle _obstacles[NUMBER_OF_OBSTACLES] = {};
+	Obstacle _obstacles[NUMBER_OF_OBSTACLES];
 	inline static ObstacleType randomType(const ObstacleType upTo){				
 		return static_cast<ObstacleType>(
 			random(static_cast<long>(SingleCactus), static_cast<long>(upTo) + 1));
@@ -121,8 +121,6 @@ public:
 			if(!_obstacles[i]._enabled){continue;}	
 			_obstacles[i].render();
 		}
-		arduboy.setCursor(17, 12);
-		arduboy.print(_frameCount);		
 	};
 	bool collidesWith(Entity& that) const{
 		const auto xpos = that._x;

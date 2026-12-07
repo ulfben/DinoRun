@@ -17,7 +17,7 @@ inline bool collide(const int16_t x1, const int16_t y1, const uint8_t* img1,
 	const uint8_t h2 = pgm_read_byte(&img2[1]);
 
 	// Do the images overlap at all? 
-	if((x2 > x1 + w1 || x2 + w2 < x1 || y2 > y1 + h1 || y2 + h2 < y1)){
+	if((x2 >= x1 + w1 || x2 + w2 <= x1 || y2 >= y1 + h1 || y2 + h2 <= y1)){
 		return false;
 	}
 	//calculate overlap
@@ -44,14 +44,14 @@ inline bool collide(const int16_t x1, const int16_t y1, const uint8_t* img1,
 	int16_t i1 = (img1_top_row * w1) + img1_left + IMG_DATA_OFFSET;
 	int16_t i2 = (img2_top_row * w2) + img2_left + IMG_DATA_OFFSET;
 
-	while(img1_top_row < img1_bottom_row){		
+	while(img1_top_row <= img1_bottom_row){		
 		uint16_t d1 = pgm_read_byte(&img1[i1]) & (img1_top_row == img1_bottom_row && img1_bottom_bit != 0 ? pgm_read_byte(&LUT[img1_bottom_bit]) : 0xFF);
 		uint16_t d2 = pgm_read_byte(&img2[i2]) & (img2_top_row == img2_bottom_row && img2_bottom_bit != 0 ? pgm_read_byte(&LUT[img2_bottom_bit]) : 0xFF);
 		if(img1_top_bit > 0 && img1_top_row < img1_bottom_row){
-			d1 = d1 | ((pgm_read_byte(&img1[i1 + w1]) & (img1_top_row + 1 == img1_bottom_row ? pgm_read_byte(&LUT[img1_bottom_bit]) : 0xFF)) << 8);
+			d1 = d1 | ((pgm_read_byte(&img1[i1 + w1]) & (img1_top_row + 1 == img1_bottom_row && img1_bottom_bit != 0 ? pgm_read_byte(&LUT[img1_bottom_bit]) : 0xFF)) << 8);
 		}
 		if(img2_top_bit > 0 && img2_top_row < img2_bottom_row){
-			d2 = d2 | ((pgm_read_byte(&img2[i2 + w2]) & (img2_top_row + 1 == img2_bottom_row ? pgm_read_byte(&LUT[img2_bottom_bit]) : 0xFF)) << 8);
+			d2 = d2 | ((pgm_read_byte(&img2[i2 + w2]) & (img2_top_row + 1 == img2_bottom_row && img2_bottom_bit != 0 ? pgm_read_byte(&LUT[img2_bottom_bit]) : 0xFF)) << 8);
 		}
 		// Finally, we bit shift the result if necessary and 'prune' to 8 bits
 		d1 = (d1 >> img1_top_bit) & 0xFF;
@@ -63,7 +63,7 @@ inline bool collide(const int16_t x1, const int16_t y1, const uint8_t* img1,
 		}
 
 		//If we have stepped past the maximum width of the _bitmap, then wrap to the next row
-		if(i1 < (img1_top_row * w1) + img1_right + IMG_DATA_OFFSET){
+		if(i1 + 1 < (img1_top_row * w1) + img1_right + IMG_DATA_OFFSET){
 			++i1;
 			++i2;
 		} else{			
