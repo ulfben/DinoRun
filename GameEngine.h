@@ -43,12 +43,6 @@ protected:
 //the GameEngine state machine
 class GameEngine{
 	State* _currentState = nullptr;
-	inline void maybeExitAndDeleteState() {
-		if(!_currentState){ return; }
-		_currentState->exit();
-		delete _currentState;					
-		_currentState = nullptr;
-	}
 public:	
 	GameEngine(){};
 	inline void init() { //delay initialization until arduboy setup is done
@@ -68,9 +62,6 @@ public:
 		arduboy.display();
 	};
 	void changeState(const GameState next);
-	virtual ~GameEngine(){
-		maybeExitAndDeleteState();
-	};
 };
 
 //Implementation of all three gamestates
@@ -94,7 +85,7 @@ struct GamePlayState : public State{
 		if(_obstacles.collidesWith(_dino)){
 			_dino.onCollision();			
 			_game.changeState(GameState::GameOver);
-			return; //NOTE: we must return immediately after a state change.
+			return;
 		}
 	};
 	void render() const override{
@@ -114,7 +105,7 @@ struct StartMenuState : public State{
 	void input() const override{
 		if(arduboy.justPressed(ACCEPT_BUTTON)){			
 			_game.changeState(GameState::GamePlay);
-			return; //NOTE: we must return immediately after a state change.
+			return;
 		}
 	};	
 	void update() const override{
@@ -138,7 +129,7 @@ struct GameOverState : public State{
 	void input() const override{
 		if(arduboy.justPressed(ACCEPT_BUTTON)){			
 			_game.changeState(GameState::GamePlay);
-			return;  //NOTE: we must return immediately after a state change.
+			return; 
 		}
 	};
 	void update() const override{		
