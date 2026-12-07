@@ -44,4 +44,4 @@ public:
 		arduboy.print(val);
 	}
 };
-#endif SCOREBOARD_H
+#endif //SCOREBOARD_H
