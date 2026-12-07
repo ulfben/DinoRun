@@ -23,8 +23,6 @@ arduino-cli compile --build-property compiler.cpp.extra_flags=-std=gnu++17 .
 Known bugs:
 -  Can walk through low-flying Ptereodactyls
 -  Obstacles::spawnObstacle doesn't respect spawn delays
--  The various gamestate constructors are not executed after new.
 
 TODO: 	
 - 	persistent storage of highscore
--	debug State ctor/dtor not executing

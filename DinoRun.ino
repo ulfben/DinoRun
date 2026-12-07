@@ -16,7 +16,6 @@
 *	doesn't respect spawn delays
 * TODO: 	
 *	persistent storage of highscore
-*	debug State ctor/dtor not executing
 */
 GameEngine _engine;
 void setup(){	

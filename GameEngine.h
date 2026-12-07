@@ -21,16 +21,16 @@ enum class GameState{
 //These objects represents all objects in the game
 //thus providing global access to the entire game state
 //neatly avoiding the need for dynamic memory allocation
-static Ground _ground;
-static Obstacles _obstacles;
-static Player _dino;
-static Scoreboard _score;
+inline Ground _ground;
+inline Obstacles _obstacles;
+inline Player _dino;
+inline Scoreboard _score;
 
 //the State interface
 class GameEngine; //forward declaration
 struct State{
 	explicit State(GameEngine& game) : _game{game}{};
-	virtual void enter() const {};  //necessary, since "new" does not execute constructors for me
+	virtual void enter() const {};  //called when the engine switches to this state
 	virtual void input() const = 0; //the frame methods would normally not be const
 	virtual void update() const = 0;//but since all game state is kept in the global Entities
 	virtual void render() const = 0;//the engine states hold only behaviours and no data. 
